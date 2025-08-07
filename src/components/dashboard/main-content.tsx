@@ -10,6 +10,7 @@ import { Header } from './header';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Image from 'next/image';
+import { RecentTransactions } from './recent-transactions';
 
 interface MainContentProps {
   activePage: string;
@@ -19,6 +20,11 @@ interface MainContentProps {
 export function MainContent({ activePage, setActivePage }: MainContentProps) {
   // In a real app, sorting would be more complex
   const sortedTransactions = [...transactions].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  const recentTransactions = sortedTransactions.slice(0, 5);
+
+  const handleGoToTransactions = () => {
+    setActivePage('Transactions');
+  };
 
   const renderContent = () => {
     switch (activePage) {
@@ -55,6 +61,10 @@ export function MainContent({ activePage, setActivePage }: MainContentProps) {
               </TabsList>
               <TabsContent value="overview" className="space-y-4">
                 <SummaryCards summary={summaryData} />
+                <RecentTransactions 
+                    transactions={recentTransactions} 
+                    onGoToTransactions={handleGoToTransactions}
+                />
               </TabsContent>
             </Tabs>
           </>
