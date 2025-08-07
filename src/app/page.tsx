@@ -1,12 +1,17 @@
-import { summaryData, transactions } from '@/lib/data';
-import { DashboardClient } from '@/components/dashboard/dashboard-client';
+
+"use client";
+
+import { useState } from 'react';
+import { Sidebar } from '@/components/dashboard/sidebar';
+import { MainContent } from '@/components/dashboard/main-content';
 
 export default function Home() {
-  // In a real app, you would fetch this data from an API.
-  // For this demonstration, we are importing it from a local file.
+  const [activePage, setActivePage] = useState('Dashboard');
+
   return (
-    <div className="min-h-screen w-full bg-background text-foreground">
-      <DashboardClient summary={summaryData} transactions={transactions} />
+    <div className="flex min-h-screen w-full bg-background text-foreground">
+      <Sidebar activePage={activePage} setActivePage={setActivePage} />
+      <MainContent activePage={activePage} setActivePage={setActivePage} />
     </div>
   );
 }

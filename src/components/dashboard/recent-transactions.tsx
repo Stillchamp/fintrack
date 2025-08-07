@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -46,7 +47,7 @@ export function RecentTransactions({ transactions, onGoToTransactions }: RecentT
       <CardHeader>
         <CardTitle>Recent Transactions</CardTitle>
         <CardDescription>
-          Your last 5 transactions.
+          Your last few transactions.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -89,7 +90,7 @@ export function RecentTransactions({ transactions, onGoToTransactions }: RecentT
         </Table>
       </CardContent>
       <CardFooter className="justify-end">
-        <Button onClick={onGoToTransactions} variant="outline" size="sm">
+        <Button onClick={onGoToTransactions} variant="link" size="sm">
           View All Transactions
           <ArrowRight className="ml-2 h-4 w-4" />
         </Button>
