@@ -5,31 +5,28 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription } from '@/components/ui/sheet';
-import { Bell, Menu, Search } from 'lucide-react';
+import { Bell, Menu, Search, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import Image from 'next/image';
 import { Sidebar } from './sidebar';
 
-export function Header() {
+interface HeaderProps {
+    toggleSidebar: () => void;
+    isSidebarOpen: boolean;
+}
+
+export function Header({ toggleSidebar, isSidebarOpen }: HeaderProps) {
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/60 sm:px-6">
       <div className="flex items-center gap-4">
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button
-              variant="outline"
-              size="icon"
-              className="shrink-0 md:hidden"
-            >
-              <Menu className="h-5 w-5" />
-              <span className="sr-only">Toggle navigation menu</span>
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="left" className="flex flex-col p-0">
-             <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-             <SheetDescription className="sr-only">Main navigation links for the application.</SheetDescription>
-             <Sidebar activePage="Dashboard" setActivePage={() => {}} />
-          </SheetContent>
-        </Sheet>
+        <Button
+          variant="outline"
+          size="icon"
+          className="shrink-0"
+          onClick={toggleSidebar}
+        >
+          {isSidebarOpen ? <PanelLeftClose className="h-5 w-5" /> : <PanelLeftOpen className="h-5 w-5" />}
+          <span className="sr-only">Toggle navigation menu</span>
+        </Button>
       </div>
 
       <div className="flex flex-1 items-center justify-end gap-2 md:gap-4">

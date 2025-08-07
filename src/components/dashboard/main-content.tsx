@@ -6,7 +6,6 @@ import { summaryData, transactions } from '@/lib/data';
 import { SummaryCards } from './summary-cards';
 import { TransactionsTable } from './transactions-table';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
-import { Header } from './header';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Image from 'next/image';
@@ -105,11 +104,8 @@ export function MainContent({ activePage, setActivePage }: MainContentProps) {
   };
 
   return (
-    <div className="flex flex-1 flex-col">
-      <Header />
-      <main className="flex-1 space-y-6 p-4 md:p-8 pt-6">
-        {renderContent()}
-      </main>
-    </div>
+    <main className="flex-1 space-y-6 p-4 md:p-8 pt-6">
+      {renderContent()}
+    </main>
   );
 }
