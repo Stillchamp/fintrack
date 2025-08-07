@@ -19,6 +19,8 @@ import {
 } from '@/components/ui/table';
 import type { Transaction } from '@/lib/types';
 import { ArrowUpDown } from 'lucide-react';
+import React from 'react';
+import { TransactionDetailDialog } from './transaction-detail-dialog';
 
 type SortConfig = {
   key: keyof Transaction | null;
@@ -36,6 +38,8 @@ export function TransactionsTable({
   requestSort,
   sortConfig,
 }: TransactionsTableProps) {
+  const [selectedTransaction, setSelectedTransaction] = React.useState<Transaction | null>(null);
+
   const getSortIndicator = (key: keyof Transaction) => {
     if (sortConfig.key !== key) {
       return <ArrowUpDown className="ml-2 h-4 w-4 inline text-muted-foreground/50" />;
@@ -64,6 +68,7 @@ export function TransactionsTable({
   };
 
   return (
+    <>
     <Card>
       <CardHeader>
         <CardTitle>Transactions</CardTitle>
@@ -90,7 +95,7 @@ export function TransactionsTable({
             <TableBody>
               {transactions.length > 0 ? (
                 transactions.map((tx) => (
-                  <TableRow key={tx.id}>
+                  <TableRow key={tx.id} onClick={() => setSelectedTransaction(tx)} className="cursor-pointer">
                     <TableCell className="font-medium">
                       {formatDate(tx.date)}
                     </TableCell>
@@ -131,5 +136,13 @@ export function TransactionsTable({
         </div>
       </CardContent>
     </Card>
+    {selectedTransaction && (
+        <TransactionDetailDialog
+          transaction={selectedTransaction}
+          isOpen={!!selectedTransaction}
+          onClose={() => setSelectedTransaction(null)}
+        />
+      )}
+    </>
   );
 }
