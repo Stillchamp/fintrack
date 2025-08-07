@@ -5,7 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription } from '@/components/ui/sheet';
-import { Bell, Menu, Search, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { Bell, Menu, Search, PanelLeftOpen } from 'lucide-react';
 import Image from 'next/image';
 
 interface HeaderProps {
@@ -23,7 +23,7 @@ export function Header({ toggleSidebar, isSidebarOpen }: HeaderProps) {
           className="shrink-0 md:hidden"
           onClick={toggleSidebar}
         >
-          {isSidebarOpen ? <PanelLeftClose className="h-5 w-5" /> : <PanelLeftOpen className="h-5 w-5" />}
+          <PanelLeftOpen className="h-5 w-5" />
           <span className="sr-only">Toggle navigation menu</span>
         </Button>
       </div>

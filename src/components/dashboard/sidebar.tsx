@@ -4,7 +4,7 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { LayoutDashboard, List, BarChart2, Settings, Wallet, ChevronsLeft, PanelLeftOpen } from 'lucide-react';
+import { LayoutDashboard, List, BarChart2, Settings, Wallet, ChevronsLeft, PanelLeftClose } from 'lucide-react';
 import Image from 'next/image';
 import { useWindowWidth } from '@react-hook/window-size';
 
@@ -28,13 +28,20 @@ export function Sidebar({ activePage, setActivePage, isOpen, toggleSidebar }: Si
 
   if (isMobile) {
     return (
-      <div className={`fixed z-40 h-full transition-all duration-300 ${isOpen ? 'w-64' : 'w-0'} `}>
+      <div className={`fixed inset-y-0 left-0 z-40 h-full transition-all duration-300 ${isOpen ? 'w-64' : 'w-0'} `}>
         <aside className={`flex h-full flex-col border-r bg-card shadow-sm ${isOpen ? 'w-64' : 'w-0'} overflow-hidden`}>
-            <div className="flex h-16 items-center border-b px-6">
+            <div className="flex h-16 items-center justify-between border-b px-4">
               <div className="flex items-center gap-2 font-semibold text-primary">
                 <Wallet className="h-6 w-6" />
                 <span>FinTrack</span>
               </div>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={toggleSidebar}
+              >
+                <PanelLeftClose className="h-5 w-5 text-primary" />
+              </Button>
             </div>
             <nav className="flex-1 space-y-2 p-4">
               {navItems.map((item) => (
