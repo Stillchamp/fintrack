@@ -4,7 +4,7 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { LayoutDashboard, List, BarChart2, Settings, Wallet, ChevronsLeft, ChevronsRight } from 'lucide-react';
+import { LayoutDashboard, List, BarChart2, Settings, Wallet, ChevronsLeft, PanelLeftOpen } from 'lucide-react';
 import Image from 'next/image';
 import { useWindowWidth } from '@react-hook/window-size';
 
@@ -44,7 +44,9 @@ export function Sidebar({ activePage, setActivePage, isOpen, toggleSidebar }: Si
                   className="w-full justify-start"
                   onClick={() => {
                     setActivePage(item.name);
-                    toggleSidebar();
+                    if (isMobile) {
+                        toggleSidebar();
+                    }
                   }}
                 >
                   <item.icon className="mr-2 h-4 w-4" />
@@ -73,11 +75,19 @@ export function Sidebar({ activePage, setActivePage, isOpen, toggleSidebar }: Si
 
   return (
     <aside className={`relative transition-all duration-300 ease-in-out ${isOpen ? 'w-64' : 'w-20'} flex-col border-r bg-card shadow-sm hidden md:flex`}>
-      <div className="flex h-16 items-center border-b px-6">
-        <div className={`flex items-center gap-2 font-semibold ${!isOpen && "justify-center"}`}>
-          <Wallet className="h-6 w-6 text-primary" />
+      <div className={`flex h-16 items-center justify-between border-b ${isOpen ? 'px-4' : 'px-2 justify-center'}`}>
+        <div className={`flex items-center gap-2 font-semibold`}>
+          <Wallet className={`h-6 w-6 text-primary transition-all ${!isOpen && 'h-8 w-8'}`} />
           <span className={`${!isOpen && "hidden"}`}>FinTrack</span>
         </div>
+        <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleSidebar}
+            className={`transition-all ${!isOpen && "rotate-180"}`}
+          >
+            <ChevronsLeft className="h-5 w-5" />
+        </Button>
       </div>
       <nav className="flex-1 space-y-2 p-2">
         {navItems.map((item) => (
@@ -106,14 +116,6 @@ export function Sidebar({ activePage, setActivePage, isOpen, toggleSidebar }: Si
           </div>
         </div>
       </div>
-       <Button 
-        onClick={toggleSidebar} 
-        variant="ghost" 
-        size="icon" 
-        className="absolute -right-5 top-1/2 -translate-y-1/2 rounded-full border bg-card hover:bg-card"
-      >
-        {isOpen ? <ChevronsLeft className="h-4 w-4" /> : <ChevronsRight className="h-4 w-4" />}
-      </Button>
     </aside>
   );
 }

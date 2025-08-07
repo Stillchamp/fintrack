@@ -7,7 +7,6 @@ import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { Bell, Menu, Search, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import Image from 'next/image';
-import { Sidebar } from './sidebar';
 
 interface HeaderProps {
     toggleSidebar: () => void;
@@ -21,7 +20,7 @@ export function Header({ toggleSidebar, isSidebarOpen }: HeaderProps) {
         <Button
           variant="outline"
           size="icon"
-          className="shrink-0"
+          className="shrink-0 md:hidden"
           onClick={toggleSidebar}
         >
           {isSidebarOpen ? <PanelLeftClose className="h-5 w-5" /> : <PanelLeftOpen className="h-5 w-5" />}
