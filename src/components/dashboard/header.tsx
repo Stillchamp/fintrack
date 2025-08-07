@@ -50,7 +50,7 @@ export function Header() {
             <span className="sr-only">Notifications</span>
           </Button>
           <Avatar>
-            <Image src="https://placehold.co/40x40" alt="User Avatar" width={40} height={40} data-ai-hint="user avatar" />
+            <Image src="https://placehold.co/40x40" alt="User Avatar" width={40} height={40} data-ai-hint="profile picture" />
             <AvatarFallback>U</AvatarFallback>
           </Avatar>
         </div>
