@@ -4,7 +4,7 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { Bell, Menu, Search } from 'lucide-react';
 import Image from 'next/image';
 import { Sidebar } from './sidebar';
@@ -25,6 +25,8 @@ export function Header() {
             </Button>
           </SheetTrigger>
           <SheetContent side="left" className="flex flex-col p-0">
+             <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+             <SheetDescription className="sr-only">Main navigation links for the application.</SheetDescription>
              <Sidebar activePage="Dashboard" setActivePage={() => {}} />
           </SheetContent>
         </Sheet>
