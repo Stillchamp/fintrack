@@ -11,7 +11,8 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Image from 'next/image';
 import { RecentTransactions } from './recent-transactions';
 import { Button } from '@/components/ui/button';
-import { MoreHorizontal, Share2 } from 'lucide-react';
+import { MoreHorizontal, Share2, ChevronDown } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 
 interface MainContentProps {
   activePage: string;
@@ -36,7 +37,11 @@ export function MainContent({ activePage, setActivePage }: MainContentProps) {
               <div>
                 <div className="flex items-center gap-2">
                   <h2 className="text-2xl font-bold tracking-tight">Wallet Ledger</h2>
-                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                  <ChevronDown className="h-5 w-5 text-muted-foreground" />
+                  <Badge variant="outline" className="flex items-center gap-2 border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                    Active
+                  </Badge>
                 </div>
                 <div className="flex items-center -space-x-2 mt-1">
                   <Avatar className="h-6 w-6 border-2 border-background">
