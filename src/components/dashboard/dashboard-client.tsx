@@ -5,6 +5,7 @@ import React, { useMemo, useState } from 'react';
 import { Header } from './header';
 import { SummaryCards } from './summary-cards';
 import { TransactionsTable } from './transactions-table';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 type SortConfig = {
   key: keyof Transaction | null;
@@ -51,14 +52,22 @@ export function DashboardClient({
     <div className="flex flex-col">
       <Header />
       <main className="flex-1 space-y-6 p-4 md:p-8 pt-6">
-        <div className="space-y-6">
-          <SummaryCards summary={summary} />
-          <TransactionsTable
-            transactions={sortedTransactions}
-            requestSort={requestSort}
-            sortConfig={sortConfig}
-          />
-        </div>
+        <Tabs defaultValue="overview" className="space-y-6">
+          <TabsList>
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="transactions">Transactions</TabsTrigger>
+          </TabsList>
+          <TabsContent value="overview" className="space-y-6">
+            <SummaryCards summary={summary} />
+          </TabsContent>
+          <TabsContent value="transactions">
+            <TransactionsTable
+              transactions={sortedTransactions}
+              requestSort={requestSort}
+              sortConfig={sortConfig}
+            />
+          </TabsContent>
+        </Tabs>
       </main>
     </div>
   );
