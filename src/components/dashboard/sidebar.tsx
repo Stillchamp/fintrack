@@ -31,8 +31,8 @@ export function Sidebar({ activePage, setActivePage, isOpen, toggleSidebar }: Si
       <div className={`fixed z-40 h-full transition-all duration-300 ${isOpen ? 'w-64' : 'w-0'} `}>
         <aside className={`flex h-full flex-col border-r bg-card shadow-sm ${isOpen ? 'w-64' : 'w-0'} overflow-hidden`}>
             <div className="flex h-16 items-center border-b px-6">
-              <div className="flex items-center gap-2 font-semibold">
-                <Wallet className="h-6 w-6 text-primary" />
+              <div className="flex items-center gap-2 font-semibold text-primary">
+                <Wallet className="h-6 w-6" />
                 <span>FinTrack</span>
               </div>
             </div>
@@ -76,8 +76,8 @@ export function Sidebar({ activePage, setActivePage, isOpen, toggleSidebar }: Si
   return (
     <aside className={`relative transition-all duration-300 ease-in-out ${isOpen ? 'w-64' : 'w-20'} flex-col border-r bg-card shadow-sm hidden md:flex`}>
       <div className={`flex h-16 items-center justify-between border-b ${isOpen ? 'px-4' : 'px-2 justify-center'}`}>
-        <div className={`flex items-center gap-2 font-semibold`}>
-          <Wallet className={`h-6 w-6 text-primary transition-all ${!isOpen && 'h-8 w-8'}`} />
+        <div className={`flex items-center gap-2 font-semibold text-primary`}>
+          <Wallet className={`h-6 w-6 transition-all ${!isOpen && 'h-8 w-8'}`} />
           <span className={`${!isOpen && "hidden"}`}>FinTrack</span>
         </div>
         <Button
@@ -86,7 +86,7 @@ export function Sidebar({ activePage, setActivePage, isOpen, toggleSidebar }: Si
             onClick={toggleSidebar}
             className={`transition-all ${!isOpen && "rotate-180"}`}
           >
-            <ChevronsLeft className="h-5 w-5" />
+            <ChevronsLeft className="h-5 w-5 text-primary" />
         </Button>
       </div>
       <nav className="flex-1 space-y-2 p-2">
