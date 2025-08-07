@@ -7,7 +7,6 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-  CardFooter
 } from '@/components/ui/card';
 import {
   Table,
@@ -89,12 +88,6 @@ export function RecentTransactions({ transactions, onGoToTransactions }: RecentT
           </TableBody>
         </Table>
       </CardContent>
-      <CardFooter className="justify-end">
-        <Button onClick={onGoToTransactions} variant="link" size="sm">
-          View All Transactions
-          <ArrowRight className="ml-2 h-4 w-4" />
-        </Button>
-      </CardFooter>
     </Card>
   );
 }
