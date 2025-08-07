@@ -6,6 +6,7 @@ import { Header } from './header';
 import { SummaryCards } from './summary-cards';
 import { TransactionsTable } from './transactions-table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { RecentTransactions } from './recent-transactions';
 
 type SortConfig = {
   key: keyof Transaction | null;
@@ -19,6 +20,7 @@ export function DashboardClient({
   summary: DashboardSummary;
   transactions: Transaction[];
 }) {
+  const [activeTab, setActiveTab] = useState("overview");
   const [sortConfig, setSortConfig] = useState<SortConfig>({
     key: 'date',
     direction: 'descending',
@@ -47,18 +49,23 @@ export function DashboardClient({
     }
     setSortConfig({ key, direction });
   };
+  
+  const recentTransactions = useMemo(() => {
+    return sortedTransactions.slice(0, 5);
+  }, [sortedTransactions]);
 
   return (
     <div className="flex flex-col">
       <Header />
       <main className="flex-1 space-y-6 p-4 md:p-8 pt-6">
-        <Tabs defaultValue="overview" className="space-y-6">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList>
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="transactions">Transactions</TabsTrigger>
           </TabsList>
           <TabsContent value="overview" className="space-y-6">
             <SummaryCards summary={summary} />
+            <RecentTransactions transactions={recentTransactions} onGoToTransactions={() => setActiveTab('transactions')} />
           </TabsContent>
           <TabsContent value="transactions">
             <TransactionsTable
