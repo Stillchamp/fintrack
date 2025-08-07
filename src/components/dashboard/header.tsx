@@ -34,7 +34,7 @@ export function Header({ toggleSidebar, isSidebarOpen }: HeaderProps) {
           <Input
             type="search"
             placeholder="Search..."
-            className="w-full rounded-lg bg-secondary pl-8 md:w-[200px] lg:w-[320px]"
+            className="w-full rounded-lg bg-secondary pl-8 md:w-[150px] lg:w-[250px]"
           />
         </div>
         <Button variant="ghost" size="icon" className="rounded-full">
